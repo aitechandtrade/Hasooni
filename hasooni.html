@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hassooni Hub | Hassan's Profile</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Customizing Tailwind to include Hassan's favorite color palette
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'hassan-purple': '#a855f7', // Keeping the purple accent
+                'hassan-dark': '#1c2536', // Softer dark blue/slate background
+                'hassan-card': '#27344a', // Card is slightly lighter than background
+                'chess-light': '#f0f4f8', // Soft off-white for chess
+                'chess-dark': '#9374b3', // Muted purple-gray for chess
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+              },
+            }
+          }
+        }
+    </script>
+    <style>
+        /* Custom styling for a smooth, themed scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1c2536; }
+        ::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c084fc; }
+
+        /* Animation for the neon header effect - significantly softened */
+        @keyframes neon-glow {
+            /* Reduced spread and lowered opacity for a gentle shimmer */
+            0%, 100% { text-shadow: 0 0 3px #a855f770, 0 0 6px #a855f770; } 
+            50% { text-shadow: 0 0 5px #a855f790, 0 0 15px #c084fc90, 0 0 25px #e9d5ff70; }
+        }
+
+        .neon-title {
+            animation: neon-glow 3s ease-in-out infinite alternate;
+        }
+
+        /* Responsive grid adjustments for cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.5rem; /* 6 units */
+        }
+
+        @media (min-width: 640px) { /* sm breakpoint */
+            .card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) { /* lg breakpoint */
+            .card-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* Ensure canvas is responsive */
+        #chessCanvas {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-hassan-dark text-gray-100 min-h-screen font-sans p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- HEADER SECTION - NEON GLOW -->
+        <header class="text-center py-12 mb-8 border-b-4 border-hassan-purple">
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight neon-title text-hassan-purple">
+                THE HASSOONI HUB
+            </h1>
+            <p class="text-xl sm:text-2xl mt-3 text-gray-300">
+                Official Profile of Hassan, the 15-year-old Night Owl from Abu Dhabi
+            </p>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="space-y-12">
+
+            <!-- SECTION: PASSION - GAMING & FOOTBALL -->
+            <section class="p-6 bg-hassan-card rounded-xl shadow-2xl border-l-4 border-hassan-purple">
+                <h2 class="text-3xl font-bold mb-4 text-hassan-purple flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21H14m-4 0h-2M4 14h2a2 2 0 002-2v-1a2 2 0 00-2-2H4a2 2 0 00-2 2v1a2 2 0 002 2zm12-7h-4M7 9V5a2 2 0 012-2h4a2 2 0 012 2v4"></path></svg>
+                    The Grind: Gaming & Goals
+                </h2>
+                <div class="text-lg text-gray-300 space-y-3">
+                    <p>Hassan is most passionate about gaming, particularly dominating the lobbies in Fortnite. When he's not securing the Victory Royale, you can find him on the pitch enjoying Football.</p>
+                    <div class="p-4 bg-hassan-dark rounded-lg border border-gray-700">
+                        <p class="font-semibold text-gray-400">Secret Talent:</p>
+                        <p class="text-hassan-purple text-xl">Elite Gaming Skills (Level: Expert)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: ENTERTAINMENT & VIBE CHECK -->
+            <section>
+                <h2 class="text-3xl font-bold mb-6 text-gray-200">Entertainment Protocol</h2>
+                <div class="card-grid">
+
+                    <!-- DEMON SLAYER CARD -->
+                    <div class="p-6 bg-hassan-card rounded-xl shadow-xl border-t-4 border-red-500">
+                        <h3 class="text-2xl font-semibold mb-2 text-red-400">Top Binge: Anime</h3>
+                        <p class="text-lg">Demon Slayer is the current favorite series, likely fueled by a steady stream of Sprite (the official gaming fuel).</p>
+                    </div>
+
+                    <!-- SHUBH CARD -->
+                    <div class="p-6 bg-hassan-card rounded-xl shadow-xl border-t-4 border-emerald-500">
+                        <h3 class="text-2xl font-semibold mb-2 text-emerald-400">Soundtrack: Shubh</h3>
+                        <p class="text-lg">The background music for all late-night gaming sessions and football edits is provided by his favorite artist, Shubh.</p>
+                    </div>
+                    
+                    <!-- COMEDY CARD -->
+                    <div class="p-6 bg-hassan-card rounded-xl shadow-xl border-t-4 border-yellow-500">
+                        <h3 class="text-2xl font-semibold mb-2 text-yellow-400">Chill Mode: Comedy</h3>
+                        <p class="text-lg">For unwinding, Hassan looks for laughs—his content of choice is anything in the Comedy genre (books and podcasts).</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION: FAVORITES & DREAMS -->
+            <section class="p-6 bg-hassan-card rounded-xl shadow-2xl space-y-4">
+                <h2 class="text-3xl font-bold mb-4 text-hassan-purple flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.083 2.083a3.5 3.5 0 011.026 2.477v7.02a3.5 3.5 0 01-1.026 2.477L13 21m0-18l-2.083 2.083a3.5 3.5 0 00-1.026 2.477v7.02a3.5 3.5 0 001.026 2.477L13 21m-9.02-9h14.04"></path></svg>
+                    Top Tier Preferences
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4 text-lg">
+                    <div class="flex justify-between p-3 bg-hassan-dark rounded-lg items-center">
+                        <span class="text-gray-400">Go-To Meal:</span>
+                        <span class="font-semibold text-white">McDonald's</span>
+                    </div>
+                    <div class="flex justify-between p-3 bg-hassan-dark rounded-lg items-center">
+                        <span class="text-gray-400">Signature Color:</span>
+                        <span class="font-semibold text-hassan-purple">Purple</span>
+                    </div>
+                    <div class="flex justify-between p-3 bg-hassan-dark rounded-lg items-center">
+                        <span class="text-gray-400">Adventure Level:</span>
+                        <span class="font-semibold text-white">He's gone on a Hike!</span>
+                    </div>
+                    <div class="flex justify-between p-3 bg-hassan-dark rounded-lg items-center">
+                        <span class="text-gray-400">Dream Destination:</span>
+                        <span class="font-semibold text-yellow-400">Hawaii 🌴</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: MINI CHESS GAME -->
+            <section class="text-center py-8 bg-hassan-card rounded-xl shadow-2xl p-6">
+                <h2 class="text-3xl font-bold mb-4 text-gray-200">The Next Challenge: CHESS ♟️</h2>
+                <p class="text-xl text-gray-400 mb-6">Start moving the pieces on this classic board—the first step to mastery!</p>
+                
+                <div class="flex justify-center">
+                    <canvas id="chessCanvas" width="400" height="400" class="w-full max-w-sm md:max-w-md bg-gray-900 border-4 border-hassan-purple rounded-lg shadow-2xl"></canvas>
+                </div>
+
+                <div id="messageBox" class="mt-4 text-lg text-red-400 font-semibold hidden"></div>
+                <p class="text-sm text-gray-500 mt-2">Note: This is a simple drag-and-drop board for visual practice only.</p>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center mt-12 pt-6 border-t border-gray-700 text-gray-500">
+            <p>&copy; 2025 Hassooni Hub. Built with Night Owl energy in Abu Dhabi.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- MINI CHESS GAME LOGIC ---
+
+        const canvas = document.getElementById('chessCanvas');
+        const ctx = canvas.getContext('2d');
+        const messageBox = document.getElementById('messageBox');
+        
+        let boardSize; // Will be set in drawBoard
+        let squareSize;
+        const BOARD_SQUARES = 8;
+        
+        // Piece Unicode Symbols (Black and White)
+        const PIECES = {
+            'R': '♜', 'N': '♞', 'B': '♝', 'Q': '♛', 'K': '♚', 'P': '♟', // Black
+            'r': '♖', 'n': '♘', 'b': '♗', 'q': '♕', 'k': '♔', 'p': '♙'  // White
+        };
+
+        // Initial FEN string for the starting position
+        // RNBQKBNR/PPPPPPPP/8/8/8/8/pppppppp/rnbqkbnr w - - 0 1
+        let boardState = [
+            ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'],
+            ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+            ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r']
+        ];
+        
+        // Dragging state
+        let isDragging = false;
+        let selectedPiece = null;
+        let startCol = -1;
+        let startRow = -1;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        const colors = {
+            light: tailwind.config.theme.extend.colors['chess-light'],
+            dark: tailwind.config.theme.extend.colors['chess-dark'],
+            pieceWhite: '#000000',
+            pieceBlack: '#FFFFFF'
+        };
+
+        function getSquareFromCoords(x, y) {
+            if (x < 0 || y < 0 || x >= boardSize || y >= boardSize) return { col: -1, row: -1 };
+            const col = Math.floor(x / squareSize);
+            const row = Math.floor(y / squareSize);
+            return { col, row };
+        }
+
+        function drawBoard() {
+            // Adjust canvas size to fit the container width
+            const containerWidth = canvas.parentElement.clientWidth;
+            boardSize = Math.min(containerWidth, 400); // Max size 400px
+            canvas.width = boardSize;
+            canvas.height = boardSize;
+            squareSize = boardSize / BOARD_SQUARES;
+
+            for (let row = 0; row < BOARD_SQUARES; row++) {
+                for (let col = 0; col < BOARD_SQUARES; col++) {
+                    // Draw square
+                    const color = (row + col) % 2 === 0 ? colors.light : colors.dark;
+                    ctx.fillStyle = color;
+                    ctx.fillRect(col * squareSize, row * squareSize, squareSize, squareSize);
+
+                    // Draw piece if not currently dragging it
+                    const pieceCode = boardState[row][col];
+                    if (pieceCode && !(isDragging && row === startRow && col === startCol)) {
+                        drawPiece(pieceCode, col, row);
+                    }
+                }
+            }
+            
+            // Redraw the selected piece on top if dragging
+            if (isDragging && selectedPiece) {
+                // Determine the piece's color for rendering
+                const pieceColor = selectedPiece.toUpperCase() === selectedPiece ? colors.pieceBlack : colors.pieceWhite;
+
+                ctx.save();
+                ctx.translate(offsetX, offsetY); // Apply the drag offset
+                ctx.fillStyle = pieceColor;
+                ctx.font = `${squareSize * 0.8}px serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                const pieceChar = PIECES[selectedPiece];
+                // The (0, 0) is relative to the translated context
+                ctx.fillText(pieceChar, startCol * squareSize + squareSize / 2, startRow * squareSize + squareSize / 2);
+                ctx.restore();
+            }
+        }
+
+        function drawPiece(pieceCode, col, row) {
+            const pieceChar = PIECES[pieceCode];
+            const pieceColor = pieceCode.toUpperCase() === pieceCode ? colors.pieceBlack : colors.pieceWhite;
+
+            ctx.fillStyle = pieceColor;
+            ctx.font = `${squareSize * 0.8}px serif`; // Use a large font size
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            const x = col * squareSize + squareSize / 2;
+            const y = row * squareSize + squareSize / 2;
+
+            ctx.fillText(pieceChar, x, y);
+        }
+
+        function handleMouseDown(e) {
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+
+            const { col, row } = getSquareFromCoords(x, y);
+
+            if (col !== -1 && row !== -1) {
+                const piece = boardState[row][col];
+                if (piece) {
+                    isDragging = true;
+                    selectedPiece = piece;
+                    startCol = col;
+                    startRow = row;
+                    // Calculate offset for smooth dragging relative to the piece center
+                    offsetX = x - (col * squareSize + squareSize / 2);
+                    offsetY = y - (row * squareSize + squareSize / 2);
+                    
+                    // Immediately redraw to show the piece lifted
+                    drawBoard(); 
+                }
+            }
+        }
+
+        function handleMouseMove(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const currentX = (e.clientX - rect.left) * scaleX;
+            const currentY = (e.clientY - rect.top) * scaleY;
+            
+            // Update offset based on new mouse position
+            offsetX = currentX - (startCol * squareSize + squareSize / 2);
+            offsetY = currentY - (startRow * squareSize + squareSize / 2);
+
+            drawBoard(); // Redraw the board with the piece following the cursor
+        }
+
+        function handleMouseUp(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+
+            const { col: endCol, row: endRow } = getSquareFromCoords(x, y);
+            
+            // Simple drag logic (no rules enforced)
+            if (endCol !== -1 && endRow !== -1) {
+                // Move piece if the target square is empty OR we are capturing a piece (visually)
+                if (boardState[endRow][endCol] === '' || boardState[endRow][endCol].toUpperCase() !== selectedPiece.toUpperCase()) {
+                    boardState[endRow][endCol] = selectedPiece;
+                    boardState[startRow][startCol] = ''; // Clear the starting square
+                } else {
+                    // Snap back if dropping on an occupied square of the same color
+                    showMessage("Cannot move: Square occupied!", 1500);
+                }
+            }
+            
+            // Reset dragging state
+            isDragging = false;
+            selectedPiece = null;
+            startCol = -1;
+            startRow = -1;
+            offsetX = 0;
+            offsetY = 0;
+
+            drawBoard(); // Final redraw
+        }
+
+        function showMessage(text, duration) {
+            messageBox.textContent = text;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, duration);
+        }
+
+        // Initialize and setup event listeners
+        window.onload = function () {
+            // Initial draw
+            drawBoard(); 
+
+            // Add event listeners for mouse and touch interactions
+            canvas.addEventListener('mousedown', handleMouseDown);
+            canvas.addEventListener('mousemove', handleMouseMove);
+            canvas.addEventListener('mouseup', handleMouseUp);
+            
+            // Touch events for mobile compatibility
+            canvas.addEventListener('touchstart', (e) => handleMouseDown(e.touches[0]));
+            canvas.addEventListener('touchmove', (e) => handleMouseMove(e.touches[0]));
+            canvas.addEventListener('touchend', handleMouseUp);
+            
+            // Handle responsive resizing
+            window.addEventListener('resize', drawBoard);
+        };
+    </script>
+</body>
+</html>
